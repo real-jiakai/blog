@@ -6,9 +6,12 @@
   <script type="module" src="{{ partialCached "asset-url.html" "/js/emaction-1.0.11.js" "/js/emaction-1.0.11.js" }}"></script>
 </section>
 
+{{/* 评论区由 config.yaml 的 params.enableComments 全站统管；表情回应（emaction 自托管）不受影响。 */}}
+{{- if site.Params.enablecomments }}
 <hr>
 <section class="post-interaction" aria-labelledby="comments-title">
   <h2 id="comments-title" class="h4">{{ i18n "comments" }}</h2>
   <div id="utterances-comments"></div>
 </section>
 <script src="{{ partialCached "script-url.html" "utterances-init" "utterances-init" }}" defer data-target="utterances-comments" data-repo="real-jiakai/blog" data-issue-term="pathname" data-label="comment"></script>
+{{- end }}
