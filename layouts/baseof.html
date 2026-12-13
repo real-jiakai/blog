@@ -3,7 +3,7 @@
 {{/* html head */}}
 {{- partial "head.html" . -}}
 
-<body class="d-flex flex-column min-vh-100"
+<body class="d-flex flex-column site-body"
   data-copy-label="{{ i18n "copyCode" }}"
   data-copied-label="{{ i18n "copiedCode" }}"
   data-copy-error-label="{{ i18n "copyCodeError" }}"
@@ -16,21 +16,21 @@
   {{- partial "header.html" . -}}
 
   {{/* html main */}}
-  {{/* 主体不设 flex-fill；短页面（如标签页）的页脚由 footer.html 的 mt-auto 钉到视口底部，
-       长页面页脚仍紧贴正文 */}}
-  <main id="main-content" class="container-fluid site-main{{ if .IsHome }} site-main--home{{ end }}" tabindex="-1">
+  {{/* 主体不设 flex-fill；页脚通过 margin-top: auto + padding-top 在短页面锚定视口底部，
+       在长页面保留最小呼吸间距 */}}
+  <main id="main-content" class="container-fluid site-main" tabindex="-1">
     <div class="row justify-content-center">
       {{ if .IsHome }}
-      <div class="col-md-6">
+      <div class="col-12 col-md-10 col-lg-8 col-xl-6">
         {{- block "main" . -}} {{ end }}
       </div>
       {{ else }}
       {{/* 正文居中，右栏承载文章目录（cursor.com/grok 式节导航，仅 showtoc
            文章渲染）或归档页年份导航——二者互斥，按页面类型只有一个出现。 */}}
-      <div class="col-md-6 offset-md-3">
+      <div class="col-12 col-md-9 col-lg-8 offset-lg-2 col-xl-6 offset-xl-3">
         {{- block "main" . -}}{{ end }}
       </div>
-      <div class="col-md-3">
+      <div class="col-md-3 col-lg-2 col-xl-3">
         {{- partial "toc.html" . -}}
         {{- partial "sidebar.html" . -}}
       </div>

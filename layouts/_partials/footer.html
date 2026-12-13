@@ -1,12 +1,26 @@
-{{/* mt-auto：body 是 min-vh-100 的纵向 flex 布局，剩余空间会被这里的 auto 外边距吸收，
-     内容不足一屏时把页脚钉在视口底部；内容超过一屏时与原来完全一致（紧贴正文） */}}
-<footer class="site-footer container mx-auto text-center mb-4 mt-auto">
-    {{ with .Site.Params.footer }}
-    {{ $year := printf `<span id="footer-current-year">%d</span>` now.Year }}
-    {{ $text := replace . "{Year}" $year }}
-    {{/* 用 &nbsp; 而非普通空格：hugo --minify 会剥掉 <br> 两侧的普通空格，
-         桌面端（br 被 d-md-none 隐藏）会导致 "2026Made" 连在一起 */}}
-    {{ $text = replace $text " Made" `&nbsp;<br class="d-md-none">Made` }}
-    <span class="fw-semibold">{{ $text | safeHTML }}</span>
-    {{ end }}
+<footer class="site-footer container-fluid">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-8 col-xl-6">
+      <div class="site-footer-inner">
+        {{ with .Site.Params.footer }}
+        {{ $year := printf `<span id="footer-current-year">%d</span>` now.Year }}
+        {{ $text := replace . "{Year}" $year }}
+        <span class="site-footer-copy">{{ $text | safeHTML }}</span>
+        {{ end }}
+        <nav class="site-footer-links" aria-label="{{ i18n "footerLinks" }}">
+          <a class="site-footer-link" href="{{ "/archive/" | relLangURL }}">{{ i18n "archiveTitle" }}</a>
+          <span class="site-footer-sep" aria-hidden="true">&middot;</span>
+          <a class="site-footer-link" href="{{ "/tags/" | relLangURL }}">{{ i18n "tagsTitle" }}</a>
+          {{- with .Site.Home.OutputFormats.Get "RSS" }}
+          <span class="site-footer-sep" aria-hidden="true">&middot;</span>
+          <a class="site-footer-link" href="{{ .RelPermalink }}">RSS</a>
+          {{- end }}
+          {{- with .Site.Home.OutputFormats.Get "LLMS" }}
+          <span class="site-footer-sep" aria-hidden="true">&middot;</span>
+          <a class="site-footer-link" href="{{ .RelPermalink }}">LLMs.txt</a>
+          {{- end }}
+        </nav>
+      </div>
+    </div>
+  </div>
 </footer>

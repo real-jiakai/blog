@@ -1,6 +1,6 @@
 <header class="site-header container-fluid">
   <div class="row justify-content-center">
-    <div class="col-md-6">
+    <div class="col-12 col-md-10 col-lg-8 col-xl-6">
 <nav class="navbar navbar-expand-md site-navbar" aria-label="{{ i18n "primaryNavigation" }}">
     <div class="container-fluid px-0 border-bottom">
         <a class="navbar-brand me-2 me-md-4" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a>
@@ -9,8 +9,11 @@
         <div class="collapse navbar-collapse order-3 order-md-0" id="navbarNav">
             <ul class="navbar-nav">
                 {{ range .Site.Menus.main }}
+                {{ $menuURL := .URL | relLangURL }}
+                {{ $homeURL := "/" | relLangURL }}
+                {{ $isActive := cond (eq $menuURL $homeURL) $.IsHome (hasPrefix $.RelPermalink $menuURL) }}
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ .URL | relLangURL }}">{{ .Name }}</a>
+                    <a class="nav-link{{ if $isActive }} active{{ end }}" href="{{ $menuURL }}"{{ if $isActive }} aria-current="page"{{ end }}>{{ .Name }}</a>
                 </li>
                 {{ end }}
             </ul>

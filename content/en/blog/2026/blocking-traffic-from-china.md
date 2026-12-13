@@ -1,13 +1,15 @@
 ---
 title: "Where the Blocking Began"
 date: 2026-11-08T21:30:18+08:00
-lastmod: 2026-11-08T21:30:18+08:00
+lastmod: 2026-12-13T22:52:02+08:00
 tags: ["essay"]
 slug: "blocking-traffic-from-china"
 translationKey: "blocking-traffic-from-china"
 summary: "Why I decided to block all traffic from China to my own content."
 showtoc: false
 ---
+
+> **Update (2026-12-13):** I have since lifted the block. Blanket-blocking my entire domains meant my own GitHub acceleration proxy and LLM relay services could no longer be called from within China, creating unnecessary headaches for myself. Going forward, simply keeping workplace-related information out of my public content is enough.
 
 This past Friday, near the end of the workday, I was working on something for my boss when a call suddenly came in. The caller said he was from my workplace's information center. They had found an organization on GitHub using the workplace's logo and name, and he wanted me to delete it at once.
 

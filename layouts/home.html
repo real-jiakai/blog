@@ -5,48 +5,44 @@
   {{- if gt $paginator.PageNumber 1 }} — {{ i18n "pageNumber" (dict "Number" $paginator.PageNumber) }}{{ end -}}
 </h1>
 
-<section class="card-deck post-list" aria-label="{{ i18n "recentPosts" }}">
+<section class="post-list" aria-label="{{ i18n "recentPosts" }}">
   {{ range $paginator.Pages }}
-  <article class="card mb-3">
-    <div class="card-body">
-      <h2 class="card-title text-break">
-        <a href="{{ .RelPermalink }}" class="card-link text-decoration-none text-wrap">
-          {{ .Title }}
-        </a>
-      </h2>
-      <div class="card-text">{{ .Summary }}</div>
-    </div>
-    <div class="card-footer">
-      <div class="post-meta d-flex flex-wrap align-items-center gap-3 text-secondary small">
-        <time class="post-meta-item" datetime="{{ .Date.Format "2006-01-02" }}">
-          {{ partial "icon.html" "calendar" }}
-          <span class="visually-hidden">{{ i18n "postedOn" }}: </span>
-          {{ .Date.Format "2006-01-02" }}
-        </time>
+  <article class="card post-card">
+    <h2 class="card-title post-card-title text-break">
+      <a href="{{ .RelPermalink }}" class="post-card-link text-decoration-none text-wrap">
+        {{- .Title -}}
+      </a>
+    </h2>
+    <div class="card-text post-card-summary">{{ .Summary }}</div>
+    <div class="post-meta post-card-meta d-flex flex-wrap align-items-center text-secondary">
+      <time class="post-meta-item" datetime="{{ .Date.Format "2006-01-02" }}">
+        {{ partial "icon.html" "calendar" }}
+        <span class="visually-hidden">{{ i18n "postedOn" }}: </span>
+        {{ .Date.Format "2006-01-02" }}
+      </time>
 
-        {{ with .GetTerms "tags" }}
-        <span class="post-meta-item">
-          {{ partial "icon.html" "tag" }}
-          <span>
-            {{- /* 只有一篇文章的标签页是 noindex，上面也只列这一篇：不值得链接过去 */ -}}
-            {{- range $index, $tag := . -}}
-              {{- if gt $index 0 }}, {{ end -}}
-              {{- if ge (len $tag.Pages) 2 -}}
-              <a href="{{ $tag.RelPermalink }}">#{{ $tag.LinkTitle }}</a>
-              {{- else -}}
-              #{{ $tag.LinkTitle }}
-              {{- end -}}
+      {{ with .GetTerms "tags" }}
+      <span class="post-meta-item post-card-tags">
+        {{ partial "icon.html" "tag" }}
+        <span>
+          {{- /* 只有一篇文章的标签页是 noindex，上面也只列这一篇：不值得链接过去 */ -}}
+          {{- range $index, $tag := . -}}
+            {{- if gt $index 0 }}, {{ end -}}
+            {{- if ge (len $tag.Pages) 2 -}}
+            <a class="post-tag-link" href="{{ $tag.RelPermalink }}">#{{ $tag.LinkTitle }}</a>
+            {{- else -}}
+            #{{ $tag.LinkTitle }}
             {{- end -}}
-          </span>
+          {{- end -}}
         </span>
-        {{ end }}
+      </span>
+      {{ end }}
 
-        <span class="post-meta-item">
-          {{ partial "icon.html" "clock" }}
-          <span class="visually-hidden">{{ i18n "readingTime" }}: </span>
-          {{ .ReadingTime }} {{ i18n "minutes" }}
-        </span>
-      </div>
+      <span class="post-meta-item">
+        {{ partial "icon.html" "clock" }}
+        <span class="visually-hidden">{{ i18n "readingTime" }}: </span>
+        {{ .ReadingTime }} {{ i18n "minutes" }}
+      </span>
     </div>
   </article>
   {{ else }}

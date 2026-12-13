@@ -26,7 +26,12 @@
     --blockquote-border: #c3c9e2;
     --card-bg: #ffffff;
     --card-border-color: rgba(35, 38, 47, 0.1);
+    --card-summary-color: #4a4e58;
+    --card-hover-border-color: rgba(61, 80, 245, 0.28);
+    --card-hover-shadow: 0 6px 20px rgba(35, 38, 47, 0.06);
     --navbar-border-color: rgba(35, 38, 47, 0.12);
+    --nav-active-bg: rgba(35, 38, 47, 0.07);
+    --pager-active-bg: #e9ecf5;
     --back-to-top-shadow: rgba(35, 38, 47, 0.12);
     --muted-text-color: #555962;
     --focus-ring-color: #2a3cd8;
@@ -64,7 +69,12 @@
     --blockquote-border: #4a4f5e;
     --card-bg: #23262f;
     --card-border-color: rgba(237, 238, 243, 0.1);
+    --card-summary-color: #b4b8c2;
+    --card-hover-border-color: rgba(179, 199, 255, 0.28);
+    --card-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     --navbar-border-color: rgba(237, 238, 243, 0.1);
+    --nav-active-bg: rgba(237, 238, 243, 0.09);
+    --pager-active-bg: #2b2f3a;
     --back-to-top-shadow: rgba(0, 0, 0, 0.4);
     --muted-text-color: #949aa5;
     --focus-ring-color: #b3c7ff;
@@ -103,6 +113,21 @@ h1, h2, h3, h4, h5, h6 {
 body {
     background-color: var(--body-bg) !important;
     color: var(--body-color);
+}
+
+.site-body {
+    min-height: min(100vh, 68rem);
+    min-height: min(100dvh, 68rem);
+}
+
+/* 限制超宽屏（2K/4K）的外层壳体宽度，使中间 col-xl-6 保持舒适阅读宽度，
+   同时页眉、正文、右侧目录栏与页脚始终对齐 */
+.site-header,
+.site-main,
+.site-footer {
+    width: 100%;
+    max-width: 108rem;
+    margin-inline: auto;
 }
 
 /* Keyboard users can bypass the repeated site navigation. */
@@ -186,11 +211,6 @@ blockquote > :last-child {
     background-color: var(--search-kbd-bg);
 }
 
-/* Navbar border */
-.navbar .container {
-    border-color: var(--navbar-border-color) !important;
-}
-
 /* Cards */
 .card {
     background-color: var(--card-bg);
@@ -221,9 +241,23 @@ blockquote > :last-child {
 /* ===========================================
    Header — inline nav + language + theme controls
    =========================================== */
+.site-navbar {
+    padding-top: 0.4rem;
+    padding-bottom: 0;
+}
+
+.site-navbar > .container-fluid {
+    padding-top: 0.35rem;
+    padding-bottom: 0.65rem;
+    border-color: var(--navbar-border-color) !important;
+}
+
 /* Brand */
 .site-navbar .navbar-brand {
+    font-size: 1.125rem;
     font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--heading-color);
 }
 
 /* Nav links: comfortable, even spacing beside the brand */
@@ -235,17 +269,27 @@ blockquote > :last-child {
     /* 中文菜单项必须整体换行而不是逐字断开：没有这一行，宽度一紧张
        「主页」就会裂成「主/页」两行。 */
     white-space: nowrap;
-    padding: 0.35rem 0.6rem;
-    border-radius: 6px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.45rem;
     color: var(--body-color);
-    opacity: 0.78;
-    transition: opacity 0.15s ease, background-color 0.15s ease;
+    opacity: 0.8;
+    transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
 
 .site-navbar .nav-link:hover,
 .site-navbar .nav-link:focus-visible {
+    color: var(--heading-color);
     opacity: 1;
-    background-color: var(--card-border-color);
+    background-color: var(--nav-active-bg);
+}
+
+.site-navbar .nav-link.active {
+    color: var(--heading-color);
+    opacity: 1;
+    font-weight: 600;
+    background-color: var(--nav-active-bg);
 }
 
 /* Right-side controls share one muted color treatment */
@@ -394,29 +438,55 @@ blockquote > :last-child {
 
 /* 正文与页眉之间留出呼吸空间（首篇文章/标题不再紧贴导航栏） */
 .site-main {
-    margin-top: 1rem;
+    margin-top: 1.85rem;
 }
 
-/* 首页：内容不足一屏时（高分屏常见），让 main 撑满剩余空间，再由分页的
-   auto 外边距把这段空隙上下均分，使分页居于文章列表与页脚之间，而不是在
-   页脚上方留出一大块空洞。其余页面仍由页脚的 mt-auto 把页脚钉到视口底部。 */
-.site-main--home {
-    display: flex;
-    flex: 1 0 auto;
-    flex-direction: column;
-}
-
-.site-main--home > .row {
-    flex: 1 0 auto;
-}
-
-.site-main--home > .row > [class*="col-"] {
-    display: flex;
-    flex-direction: column;
-}
-
+/* 页脚：margin-top: auto 在短页面贴底，padding-top 保证长页面也有最小留白 */
 .site-footer {
+    margin-top: auto;
+    padding-top: 2.25rem;
     color: var(--muted-text-color);
+}
+
+.site-footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+    padding: 1.1rem 0 1.45rem;
+    border-top: 1px solid var(--navbar-border-color);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.site-footer-copy {
+    font-weight: 400;
+}
+
+.site-footer-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.55rem;
+}
+
+.site-footer-sep {
+    color: var(--muted-text-color);
+    opacity: 0.45;
+    user-select: none;
+}
+
+.site-footer-link {
+    color: var(--muted-text-color);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.site-footer-link:hover,
+.site-footer-link:focus-visible {
+    color: var(--link-color);
 }
 
 .archive-date {
@@ -444,9 +514,73 @@ blockquote > :last-child {
     margin-bottom: 0;
 }
 
-/* 摘要最多两行：首页 5 张卡片 + 分页 + 页脚需控制在一屏内，长摘要（供搜索
-   引擎的 summary）在卡片上截断显示即可 */
-.post-list .card-text {
+/* 首页文章卡片：单面卡片（去掉分割式 .card-footer），整卡可点，标签链接通过
+   z-index 抬升保持独立可点；摘要最多两行截断 */
+.post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.post-card {
+    position: relative;
+    padding: 1.25rem 1.45rem;
+    border: 1px solid var(--card-border-color);
+    border-radius: 0.75rem;
+    background-color: var(--card-bg);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.post-card:hover {
+    border-color: var(--card-hover-border-color);
+    box-shadow: var(--card-hover-shadow);
+    transform: translateY(-1px);
+}
+
+.post-card-title {
+    margin-bottom: 0.45rem;
+    font-size: clamp(1.08rem, 1.4vw, 1.18rem);
+    font-weight: 650;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+}
+
+.post-card-link {
+    color: var(--heading-color);
+    transition: color 0.15s ease;
+}
+
+.post-card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+}
+
+.post-card:hover .post-card-link,
+.post-card-link:hover,
+.post-card-link:focus-visible {
+    color: var(--link-color);
+}
+
+@supports selector(:has(*)) {
+    .post-card-link:focus-visible {
+        outline: none;
+    }
+
+    .post-card:has(.post-card-link:focus-visible) {
+        border-color: var(--focus-ring-color);
+        outline: 2px solid var(--focus-ring-color);
+        outline-offset: 2px;
+    }
+}
+
+.post-card-summary {
+    margin-bottom: 0.8rem;
+    color: var(--card-summary-color);
+    font-size: 0.9375rem;
+    line-height: 1.6;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -454,17 +588,15 @@ blockquote > :last-child {
     overflow: hidden;
 }
 
-/* 压缩卡片纵向空间，同样为了首页整屏放下（Bootstrap 默认 padding 偏大） */
-.post-list .card-body {
-    padding: 0.75rem 1rem;
+.post-card-meta {
+    gap: 0.45rem 1.05rem;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
 }
 
-/* 卡片页脚不再用 Bootstrap 默认的半透明黑灰条，改成干净的 hairline 分隔 */
-.post-list .card-footer {
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
-    background-color: transparent;
-    border-top-color: var(--card-border-color);
+.post-tag-link {
+    position: relative;
+    z-index: 2;
 }
 
 .post-title {
@@ -843,32 +975,22 @@ html {
     justify-content: center;
     align-items: center;
     gap: 0.35rem;
-    /* 上下外边距相等，使「列表↔分页」与「分页↔页脚」两处间距一致；
-       取值偏紧是为了让首页在常见桌面视口内不出现滚动条 */
-    margin: 0.75rem 0;
-}
-
-/* 首页分页：auto 外边距吸收 main 的剩余空间并上下均分（内容满一屏时 auto
-   归零）；padding 保证任何情况下都有最小间距，不会贴住列表或页脚。 */
-.site-main--home .post-pager {
-    margin-top: auto;
-    margin-bottom: auto;
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
+    margin: 1.6rem 0 0;
+    font-variant-numeric: tabular-nums;
 }
 
 .post-pager .pager-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 2rem;
-    height: 2rem;
-    padding: 0 0.5rem;
-    border-radius: 6px;
+    min-width: 2.1rem;
+    height: 2.1rem;
+    padding: 0 0.55rem;
+    border-radius: 0.45rem;
     color: var(--body-color);
     opacity: 0.7;
     text-decoration: none;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     transition: color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
 }
 
@@ -881,7 +1003,8 @@ html {
 .post-pager .pager-link.active {
     opacity: 1;
     color: var(--link-color);
-    font-weight: 700;
+    background-color: var(--pager-active-bg);
+    font-weight: 600;
 }
 
 .post-pager .pager-arrow .meta-icon {
@@ -1462,7 +1585,7 @@ emoji-reaction button:focus-visible {
     }
 
     .site-navbar .nav-link {
-        padding: 0.5rem 0.25rem;
+        padding: 0.5rem 0.65rem;
     }
 
     /* Keep the right-side controls compact and aligned */
@@ -1470,16 +1593,31 @@ emoji-reaction button:focus-visible {
         gap: 0.25rem !important;
     }
 
+    .site-main {
+        margin-top: 1.15rem;
+    }
+
+    .post-list {
+        gap: 0.8rem;
+    }
+
+    .post-card {
+        padding: 1rem 1.1rem;
+        border-radius: 0.65rem;
+    }
+
+    .post-card-summary {
+        margin-bottom: 0.65rem;
+        font-size: 0.9rem;
+    }
+
+    .post-card-meta {
+        gap: 0.35rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
     .post-pager {
-        margin: 1.5rem 0;
-    }
-
-    .card-footer .post-meta {
-        gap: 0.75rem !important;
-    }
-
-    .card-footer .post-meta-item {
-        font-size: 0.875rem;
+        margin: 1.35rem 0 0;
     }
 
     .post-article > .post-meta {
@@ -1822,6 +1960,19 @@ emoji-reaction button:focus-visible {
 }
 
 @media (max-width: 575.98px) {
+    .site-footer {
+        padding-top: 1.75rem;
+    }
+
+    .site-footer-inner {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.4rem;
+        text-align: center;
+        padding: 1rem 0 calc(1.25rem + env(safe-area-inset-bottom, 0px));
+        font-size: 0.8125rem;
+    }
+
     /* 手机上没有物理键盘，快捷键提示只是噪音；保留 Meilisearch 署名 */
     .search-hint {
         display: none;

@@ -41,7 +41,7 @@ permalinks:
   blog: /:year/:month/:slug
 # 分页器
 pagination:
-  pagerSize: 5
+  pagerSize: 6
 # 开启robots.txt
 enableRobotsTXT: true
 # 不生成内容前置数据声明的别名页；Hugo 固有的语言/分页别名由 layouts/alias.html 标记 noindex，
@@ -181,10 +181,8 @@ params:
   footer: "&copy; 2022-{Year} Made with ❤️ By Jiakai"
   # 本地、分支部署和 Deploy Preview 默认为 false；Netlify 仅在 production context 覆盖为 true。
   enableAnalytics: false
-  # 评论区（utterances，基于 GitHub Issues）：GitHub 账号已被相关人员定位，
-  # 故先全站关闭，后续迁移到不依赖 GitHub 的评论系统后再改回 true。
-  # 表情回应是自托管的 emaction，不受此开关影响。
-  enableComments: false
+  # 评论区全站开关（utterances，基于 GitHub Issues）；表情回应是自托管的 emaction，不受此开关影响。
+  enableComments: true
   # 站内搜索：前端直接打自建 Meilisearch 的 REST API（不引 SDK）。
   # - endpoint 留空时 /search/ 显示「暂不可用」，构建与部署照常，不会报错；
   #   接好 VPS 后填上即可，无需改模板。

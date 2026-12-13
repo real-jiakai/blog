@@ -162,3 +162,5 @@
   translation: "Most recent posts in this feed: {{ .Count }}"
 - id: feedPreviewCountTerms
   translation: "Most recently updated tags in this feed: {{ .Count }}"
+- id: footerLinks
+  translation: "Footer links"

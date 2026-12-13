@@ -162,3 +162,5 @@
   translation: "本订阅源收录最新的 {{ .Count }} 篇文章。"
 - id: feedPreviewCountTerms
   translation: "本订阅源列出最近更新的 {{ .Count }} 个标签。"
+- id: footerLinks
+  translation: "页脚链接"
